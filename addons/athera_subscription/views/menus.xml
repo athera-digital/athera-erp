@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Subscriptions" sequence="25"
+              groups="athera_subscription.group_subscription_user"/>
+    <menuitem id="menu_subscriptions" parent="menu_root" action="athera_subscription_action" sequence="10"/>
+    <menuitem id="menu_instances" parent="menu_root" action="athera_client_instance_action" sequence="20"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90"
+              groups="athera_subscription.group_subscription_manager"/>
+    <menuitem id="menu_products" parent="menu_config" action="product_template_action_athera" sequence="10"/>
+</odoo>

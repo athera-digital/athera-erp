@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_client_instance_view_list" model="ir.ui.view">
+        <field name="name">athera.client.instance.list</field>
+        <field name="model">athera.client.instance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="slug"/>
+                <field name="partner_id"/>
+                <field name="mode"/>
+                <field name="db_names"/>
+                <field name="status" widget="badge" decoration-success="status == 'active'"
+                       decoration-danger="status == 'suspended'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="athera_client_instance_view_form" model="ir.ui.view">
+        <field name="name">athera.client.instance.form</field>
+        <field name="model">athera.client.instance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="slug" placeholder="acme"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="mode"/>
+                            <field name="db_names" placeholder="acme_prod, acme_stg"/>
+                            <field name="sftp_user"/>
+                        </group>
+                        <group>
+                            <field name="repo_url" widget="url"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="domains" placeholder="acme.athera-digital.com"/>
+                        <field name="modules"/>
+                    </group>
+                    <field name="subscription_ids" readonly="True"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="athera_client_instance_action" model="ir.actions.act_window">
+        <field name="name">Client Instances</field>
+        <field name="res_model">athera.client.instance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

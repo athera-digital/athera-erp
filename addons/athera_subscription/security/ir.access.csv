@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_subscription_user,Subscription: user,athera.subscription,group_subscription_user,cru,
+access_subscription_manager,Subscription: manager,athera.subscription,group_subscription_manager,crud,
+access_subscription_line_user,Subscription line: user,athera.subscription.line,group_subscription_user,crud,
+access_instance_user,Client instance: user,athera.client.instance,group_subscription_user,cru,
+access_instance_manager,Client instance: manager,athera.client.instance,group_subscription_manager,crud,
+rule_subscription_company,Subscription: multi-company,athera.subscription,,crud,"[('company_id', 'in', company_ids)]"
+rule_subscription_line_company,Subscription line: multi-company,athera.subscription.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_instance_company,Client instance: multi-company,athera.client.instance,,crud,"[('company_id', 'in', company_ids)]"
