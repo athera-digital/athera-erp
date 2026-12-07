@@ -22,7 +22,7 @@ class LeadIntake(http.Controller):
     def intake(self, **data):
         # Only the website (server side) knows the shared key; without a configured key nothing gets in.
         env = request.env(su=True)
-        key = env["ir.config_parameter"].get_param(KEY_PARAM) or ""
+        key = env["ir.config_parameter"].get_str(KEY_PARAM)
         given = request.httprequest.headers.get(KEY_HEADER, "")
         if not key or not hmac.compare_digest(key.encode(), given.encode()):
             return {"error": "forbidden"}

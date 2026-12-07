@@ -18,7 +18,7 @@ PAYLOAD = {
 class TestLeadIntake(HttpCase):
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("athera_lead_intake.key", "s3cret")
+        self.env["ir.config_parameter"].sudo().set_str("athera_lead_intake.key", "s3cret")
 
     def _post(self, params, key="s3cret"):
         body = json.dumps({"jsonrpc": "2.0", "method": "call", "params": params})
@@ -41,7 +41,7 @@ class TestLeadIntake(HttpCase):
         count = self.env["crm.lead"].search_count([])
         self.assertEqual(self._post(PAYLOAD, key="wrong"), {"error": "forbidden"})
         self.assertEqual(self._post(PAYLOAD, key=""), {"error": "forbidden"})
-        self.env["ir.config_parameter"].sudo().set_param("athera_lead_intake.key", False)
+        self.env["ir.config_parameter"].sudo().set_str("athera_lead_intake.key", False)
         self.assertEqual(self._post(PAYLOAD, key=""), {"error": "forbidden"})
         self.assertEqual(self.env["crm.lead"].search_count([]), count)
 
