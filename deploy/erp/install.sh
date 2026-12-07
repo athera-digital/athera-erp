@@ -13,7 +13,7 @@ creds=/home/athadmin/CREDENTIALS.md
 odoo_uid=100   # user "odoo" in the official image
 db=athera_erp
 # Same list as MODULES in the Makefile; athera_base first so the company is Indonesian (IDR) before account.
-modules=l10n_id,contacts,crm,sale_management,account,project,athera_subscription
+modules=l10n_id,contacts,crm,sale_management,account,project,athera_subscription,athera_lead_intake
 
 [[ $EUID -eq 0 ]] || { echo "run as root" >&2; exit 1; }
 install -d -m 755 "$dir"
