@@ -1,0 +1,23 @@
+{
+    "name": "Athera Subscription",
+    "summary": "Subscription and perpetual-license contracts, daily invoicing, grace/suspension, client instances",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Subscriptions",
+    "author": "Athera Digital Solution",
+    "website": "https://athera-digital.com",
+    "license": "LGPL-3",
+    "depends": ["account", "mail"],
+    "data": [
+        "security/athera_subscription_security.xml",
+        "security/ir.access.csv",
+        "data/ir_sequence_data.xml",
+        "data/mail_template_data.xml",
+        "data/ir_cron_data.xml",
+        "views/athera_subscription_views.xml",
+        "views/athera_client_instance_views.xml",
+        "views/product_template_views.xml",
+        "views/menus.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

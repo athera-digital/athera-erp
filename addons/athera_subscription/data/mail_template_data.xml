@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Rendered with ctx['reminder_kind'] in (upcoming, due, overdue); see athera.subscription._send_reminders -->
+    <record id="mail_template_payment_reminder" model="mail.template">
+        <field name="name">Subscription: Payment Reminder</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="subject">{{ object.company_id.name }}: payment reminder for {{ object.name }}</field>
+        <field name="description">Sent by the daily subscription cron 7 days before, on, and after the due date</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.partner_id.name or ''">Customer</t>,</p>
+    <p>
+        Invoice <strong t-out="object.name or ''">INV/2026/0001</strong> for
+        <strong t-out="format_amount(object.amount_residual, object.currency_id) or ''">Rp 1.000.000</strong>
+        <t t-if="ctx.get('reminder_kind') == 'upcoming'">is due on <t t-out="format_date(object.invoice_date_due) or ''"/>.</t>
+        <t t-elif="ctx.get('reminder_kind') == 'due'">is due today.</t>
+        <t t-else="">is overdue since <t t-out="format_date(object.invoice_date_due) or ''"/>.
+            Without payment the subscription is suspended 14 days after it enters grace.</t>
+    </p>
+    <p>Payment by bank transfer; please mention the invoice number.</p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''">Athera Digital Solution</t></p>
+</div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

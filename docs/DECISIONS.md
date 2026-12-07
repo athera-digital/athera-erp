@@ -1,7 +1,18 @@
 # Decisions
 
 One line per decision. Claude reads this before asking questions and must not re-open these unless asked.
+Platform-wide decisions live in `athera-infra/docs/DECISIONS.md`.
 
 | Date | Decision | Reason |
 |---|---|---|
-| YYYY-MM-DD | Stack: {{STACK}} | |
+| 2026-12-07 | Stack: Odoo Community 20.0, image `FROM ghcr.io/athera-digital/athera-odoo:20.0-0.1.0` (digest-pinned), addons in `/mnt/extra-addons` | athera-infra DECISIONS B |
+| 2026-12-07 | Odoo 20 security syntax: `ir.access` CSV (`id,name,model_id,group_id/id,operation,domain`; group-less rows = restrictions) and `res.groups.privilege`; replaces `ir.model.access`/`ir.rule` | read from the 20.0 image (`base/models/ir_access.py`, `project/security`) |
+| 2026-12-07 | Contract lines carry their own period and next invoice date; the contract's next invoice date is the earliest line date; one draft invoice per contract per cron run | lines may mix monthly/yearly/one-time |
+| 2026-12-07 | Perpetual license = period `once`; its maintenance product is added automatically as a yearly line and billed from the contract start | spec §5 "optional yearly maintenance product" |
+| 2026-12-07 | Grace starts the day after the due date (first cron run with an overdue unpaid invoice); suspended on day 14 of grace; payment → active immediately (`_invoice_paid_hook`) and on the next cron | spec §5 |
+| 2026-12-07 | Draft and suspended contracts get no new invoices; grace contracts still do | suspension means service stopped |
+| 2026-12-07 | Cron searches with sudo and runs per company (`with_company`) | the cron user only sees its own companies |
+| 2026-12-07 | Tests call `_cron_daily()` directly under `freeze_time`; `method_direct_trigger()` uses its own transaction and real clock, covered by a separate test | verified: triggered cron ignored frozen time |
+| 2026-12-07 | Install order: `athera_base` first (country ID, currency IDR), then `l10n_id,contacts,crm,sale_management,account,project,athera_subscription` | chart `id` + IDR on a fresh DB |
+| 2026-12-07 | Default `admin/admin` login replaced by install.sh with a generated password (~/CREDENTIALS.md); company renamed "Athera Digital Solution" | hard rule 3 |
+| 2026-12-07 | Release image tag = git tag (`v0.1.0`) | deploy.yml default |

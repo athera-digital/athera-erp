@@ -1,0 +1,21 @@
+; Athera ERP instance config. install.sh writes /srv/athera/internal/erp/odoo.conf (600, uid 100)
+; from this file and replaces __ADMIN_PASSWD__ with a generated value (also in ~/CREDENTIALS.md).
+; Keys checked with `odoo server --help` (20.0-20261203); sizing per athera-infra DECISIONS C (ERP).
+[options]
+addons_path = /mnt/extra-addons,/mnt/athera-addons
+data_dir = /var/lib/odoo
+http_interface = 0.0.0.0
+proxy_mode = True
+list_db = False
+admin_passwd = __ADMIN_PASSWD__
+server_wide_modules = base,rpc,web,athera_dbfilter
+; Dedicated instance: one database only.
+db_name = athera_erp
+dbfilter = ^athera_erp$
+db_maxconn = 16
+workers = 2
+max_cron_threads = 1
+limit_memory_soft = 671088640
+limit_memory_hard = 805306368
+limit_time_cpu = 600
+limit_time_real = 1200
