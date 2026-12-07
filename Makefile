@@ -4,7 +4,7 @@
 IMAGE ?= ghcr.io/athera-digital/athera-erp
 TAG ?= dev
 # Production module set (deploy/erp/install.sh installs the same list).
-MODULES := athera_base,l10n_id,contacts,crm,sale_management,account,project,athera_subscription
+MODULES := athera_base,l10n_id,contacts,crm,sale_management,account,project,athera_subscription,athera_lead_intake
 RUFF := docker run --rm -v "$(CURDIR)":/src -w /src ghcr.io/astral-sh/ruff:0.17.6
 COMPOSE := IMAGE=$(IMAGE) TAG=$(TAG) docker compose --profile local
 
@@ -19,8 +19,8 @@ lint:    ## ruff lint + format check
 	$(RUFF) check .
 	$(RUFF) format --check .
 
-test: build   ## install athera_subscription in a throwaway DB and run its tests
-	$(COMPOSE) run --rm odoo -d test -i athera_subscription --test-enable --test-tags /athera_subscription \
+test: build   ## install the Athera addons in a throwaway DB and run their tests
+	$(COMPOSE) run --rm odoo -d test -i athera_subscription,athera_lead_intake --test-enable --test-tags /athera_subscription,/athera_lead_intake \
 		--log-level=test --stop-after-init; \
 		rc=$$?; $(COMPOSE) down -v; exit $$rc
 
