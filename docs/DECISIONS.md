@@ -17,3 +17,4 @@ Platform-wide decisions live in `athera-infra/docs/DECISIONS.md`.
 | 2026-12-07 | Default `admin/admin` login replaced by install.sh with a generated password (~/CREDENTIALS.md); company renamed "Athera Digital Solution" | hard rule 3 |
 | 2026-12-07 | Release image tag = git tag (`v0.1.0`) | deploy.yml default |
 | 2026-12-08 | Base image `athera-odoo:20.0-0.2.0` (adds the shared addon `athera_insight`, SSO to Athera Insight) | Insight deploy |
+| 2026-12-08 | Website leads land as CRM *leads* (Settings → CRM → Leads on in `athera_erp`), unassigned (`user_id` False), qualified by the team before the Pipeline | Owner, action 28 test |

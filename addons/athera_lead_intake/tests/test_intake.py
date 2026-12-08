@@ -36,6 +36,7 @@ class TestLeadIntake(HttpCase):
         self.assertEqual(lead.email_from, "budi@contoh.id")
         self.assertIn("Minat: ERP", lead.description)
         self.assertIn("Halo", lead.description)
+        self.assertFalse(lead.user_id, "website leads start unassigned, not on the public user")
 
     def test_rejects_wrong_or_missing_key(self):
         count = self.env["crm.lead"].search_count([])

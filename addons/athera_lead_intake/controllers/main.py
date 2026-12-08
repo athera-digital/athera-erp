@@ -40,6 +40,8 @@ class LeadIntake(http.Controller):
         lead = env["crm.lead"].create(
             {
                 "type": "lead",
+                # The request runs as the public user, which would otherwise become the salesperson.
+                "user_id": False,
                 "name": f"Website: {company}",
                 "partner_name": company,
                 "contact_name": contact,
