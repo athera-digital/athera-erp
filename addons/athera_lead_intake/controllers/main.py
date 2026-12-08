@@ -50,4 +50,6 @@ class LeadIntake(http.Controller):
                 "description": description.replace("\n", "<br/>"),
             }
         )
+        # Link a Contact: reuse the one with the same email, otherwise create it from the lead (name, email, phone).
+        lead._handle_partner_assignment(force_partner_id=lead._find_matching_partner().id)
         return {"token": str(lead.id)}
