@@ -36,6 +36,15 @@ class TestLeadIntake(HttpCase):
         self.assertEqual(lead.email_from, "budi@contoh.id")
         self.assertIn("Minat: ERP", lead.description)
         self.assertIn("Halo", lead.description)
+        self.assertFalse(lead.user_id, "website leads start unassigned, not on the public user")
+        self.assertEqual(lead.partner_id.name, "Budi")
+        self.assertEqual(lead.partner_id.email, "budi@contoh.id")
+
+    def test_reuses_contact_with_same_email(self):
+        first = self.env["crm.lead"].browse(int(self._post(PAYLOAD)["token"]))
+        second = self.env["crm.lead"].browse(int(self._post(PAYLOAD)["token"]))
+        self.assertTrue(first.partner_id)
+        self.assertEqual(second.partner_id, first.partner_id)
 
     def test_rejects_wrong_or_missing_key(self):
         count = self.env["crm.lead"].search_count([])
