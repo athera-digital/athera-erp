@@ -3,7 +3,7 @@
 Athera's own ERP: Odoo Community 20 plus the `athera_subscription` module (brief §5).
 
 ## Stack
-Odoo Community 20.0 (`athera-odoo:20.0-0.1.0` base, official `odoo:20.0-20261203`) · PostgreSQL 17 (platform cluster) · ruff 0.17.6.
+Odoo Community 20.0 (`athera-odoo:20.0-0.2.0` base, official `odoo:20.0-20261203`) · PostgreSQL 17 (platform cluster) · ruff 0.17.6.
 
 ## Commands (the only ones you need)
 | Task | Command |
