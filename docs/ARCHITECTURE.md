@@ -18,9 +18,9 @@ Installed: athera_base, l10n_id (chart `id`, company currency IDR), contacts, cr
 ## athera_subscription
 | Model | Purpose |
 |---|---|
-| `product.template` (+`athera_license_type`, `athera_period`, `athera_maintenance_product_id`) | subscription (monthly/quarterly/yearly) or perpetual license (+ optional yearly maintenance product, auto-added as a contract line) |
+| `product.template` (+`athera_license_type`, `athera_period`, `athera_maintenance_product_id`, `athera_app_url`) | subscription (monthly/quarterly/yearly) or perpetual license (+ optional yearly maintenance product, auto-added as a contract line) |
 | `athera.subscription` / `athera.subscription.line` | contract: partner, lines (product, qty, price, period, next invoice date), state `draft → active → grace → suspended → terminated`, client instance |
-| `athera.client.instance` | registry: slug (unique), mode, DB names, domains, modules, SFTP user, repo URL, status |
+| `athera.client.instance` | registry: slug (unique), mode, DB names, domains, modules, SFTP user, repo URL, status, `account_key_hash` (system group only) |
 
 Daily cron `athera_subscription.ir_cron_subscription_daily` → `athera.subscription._cron_daily()`, per company:
 1. one **draft** invoice per due contract (`active`/`grace`), covering every line due today; lines advance by their period (`once` = perpetual, invoiced once);
@@ -29,6 +29,13 @@ Daily cron `athera_subscription.ir_cron_subscription_daily` → `athera.subscrip
    no overdue invoice left → `active` (also immediately on payment via `account.move._invoice_paid_hook`).
 
 Groups: Subscriptions / User (create, edit, no delete), Manager (all + configuration). Multi-company restrictions on all three models.
+
+## Client account API ("Akun Athera")
+`POST /athera/account/v1` (JSON-RPC body `{"jsonrpc":"2.0","method":"call","params":{}}`), header `X-Athera-Account-Key: <key>`.
+The instance is found by `sha256(key)` = `account_key_hash` (archived instances refused); the key itself is stored only in the
+client's Odoo (`athera_account` in athera-odoo-shared); set/rotate both with `deploy/erp/account-key.sh <slug>`. Read-only result: `client` (name, email, phone, address, VAT),
+`instance` (slug, mode, status, domains), `subscriptions` (non-draft, with lines: product, code, period, qty, price, subtotal,
+`app_url`), `invoices` (posted customer invoices/credit notes of the client, newest 50). Wrong/missing key → `{"error": "forbidden"}`.
 
 ## Client instance registry API (for Phase 6 scripts)
 External JSON-RPC at `https://erp.athera-digital.com/jsonrpc` (or XML-RPC `/xmlrpc/2/object`), DB `athera_erp`,

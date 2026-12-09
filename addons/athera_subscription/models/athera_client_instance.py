@@ -27,5 +27,7 @@ class AtheraClientInstance(models.Model):
     )
     subscription_ids = fields.One2many("athera.subscription", "instance_id", string="Subscriptions")
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    # SHA-256 hex of the client's account-page key (the key itself lives only in the client's Odoo).
+    account_key_hash = fields.Char(copy=False, index="btree_not_null", groups="base.group_system")
 
     _slug_unique = models.Constraint("UNIQUE(slug)", "The instance slug must be unique.")

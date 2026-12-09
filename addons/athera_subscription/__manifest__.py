@@ -1,7 +1,7 @@
 {
     "name": "Athera Subscription",
     "summary": "Subscription and perpetual-license contracts, daily invoicing, grace/suspension, client instances",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Sales/Subscriptions",
     "author": "Athera Digital Solution",
     "website": "https://athera-digital.com",
