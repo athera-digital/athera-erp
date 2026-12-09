@@ -12,6 +12,7 @@
                         <field name="athera_period" invisible="athera_license_type != 'subscription'"
                                required="athera_license_type == 'subscription'"/>
                         <field name="athera_maintenance_product_id" invisible="athera_license_type != 'perpetual'"/>
+                        <field name="athera_app_url" widget="url"/>
                     </group>
                 </page>
             </page>

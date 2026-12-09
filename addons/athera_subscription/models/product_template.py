@@ -19,3 +19,4 @@ class ProductTemplate(models.Model):
         domain=[("athera_license_type", "=", "subscription")],
         help="Added as a yearly line next to a perpetual license on new contracts.",
     )
+    athera_app_url = fields.Char(string="App Link", help="Shown next to this product on the client's account page.")
