@@ -33,7 +33,7 @@ Groups: Subscriptions / User (create, edit, no delete), Manager (all + configura
 ## Client account API ("Akun Athera")
 `POST /athera/account/v1` (JSON-RPC body `{"jsonrpc":"2.0","method":"call","params":{}}`), header `X-Athera-Account-Key: <key>`.
 The instance is found by `sha256(key)` = `account_key_hash` (archived instances refused); the key itself is stored only in the
-client's Odoo (`athera_account` in athera-odoo-shared). Read-only result: `client` (name, email, phone, address, VAT),
+client's Odoo (`athera_account` in athera-odoo-shared); set/rotate both with `deploy/erp/account-key.sh <slug>`. Read-only result: `client` (name, email, phone, address, VAT),
 `instance` (slug, mode, status, domains), `subscriptions` (non-draft, with lines: product, code, period, qty, price, subtotal,
 `app_url`), `invoices` (posted customer invoices/credit notes of the client, newest 50). Wrong/missing key → `{"error": "forbidden"}`.
 
