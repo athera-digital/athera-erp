@@ -3,9 +3,9 @@
     "summary": "Subscription and perpetual-license contracts, daily invoicing, grace/suspension, client instances",
     "version": "20.0.1.1.0",
     "category": "Sales/Subscriptions",
-    "author": "Athera Digital Solution",
+    "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
-    "license": "LGPL-3",
+    "license": "Other proprietary",
     "depends": ["account", "mail"],
     "data": [
         "security/athera_subscription_security.xml",
