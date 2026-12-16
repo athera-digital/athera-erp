@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_onboarding" model="ir.actions.act_url">
+        <field name="name">Athera Onboarding</field>
+        <field name="url">/athera_onboarding/open</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_onboarding_root"
+        name="Onboarding"
+        action="action_open_onboarding"
+        groups="athera_onboarding_sso.group_onboarding_consultant"
+        sequence="91"
+    />
+</odoo>

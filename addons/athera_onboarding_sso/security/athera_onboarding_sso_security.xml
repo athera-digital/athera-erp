@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_onboarding_consultant" model="res.groups">
+        <field name="name">Athera Onboarding Consultant</field>
+        <field name="comment">Can open Athera Onboarding as a consultant (create onboardings, approve uploads).</field>
+    </record>
+</odoo>

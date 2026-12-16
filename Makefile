@@ -20,7 +20,7 @@ lint:    ## ruff lint + format check
 	$(RUFF) format --check .
 
 test: build   ## install the Athera addons in a throwaway DB and run their tests
-	$(COMPOSE) run --rm odoo -d test -i athera_subscription,athera_lead_intake --test-enable --test-tags /athera_subscription,/athera_lead_intake \
+	$(COMPOSE) run --rm odoo -d test -i athera_subscription,athera_lead_intake,athera_onboarding_sso --test-enable --test-tags /athera_subscription,/athera_lead_intake,/athera_onboarding_sso \
 		--log-level=test --stop-after-init; \
 		rc=$$?; $(COMPOSE) down -v; exit $$rc
 
