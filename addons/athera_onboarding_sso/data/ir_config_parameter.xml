@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- athera_onboarding.sso_key is set at deploy (no default); same value as ONBOARDING_SSO_KEY in the app. -->
+    <record id="param_onboarding_url" model="ir.config_parameter">
+        <field name="key">athera_onboarding.url</field>
+        <field name="value">https://onboarding.athera-digital.com</field>
+    </record>
+</odoo>

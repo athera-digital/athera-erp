@@ -20,3 +20,4 @@ Platform-wide decisions live in `athera-infra/docs/DECISIONS.md`.
 | 2026-12-08 | Website leads land as CRM *leads* (Settings → CRM → Leads on in `athera_erp`), unassigned (`user_id` False), qualified by the team before the Pipeline | Owner, action 28 test |
 | 2026-12-08 | Website lead → Contact matched by email on any existing contact (incl. companies); a reused contact overwrites the lead's contact name | Owner accepted after test, no change |
 | 2026-12-15 | All Athera modules: `"license": "Other proprietary"`, `"author": "PT Athera Digital Solution"` (was LGPL-3) | Owner: Athera modules are closed-source and may be sold separately (infra DECISIONS F, T5) |
+| 2026-12-16 | Addon `athera_onboarding_sso`: consultant SSO to athera-onboarding (token `aot1`, own key param `athera_onboarding.sso_key`), separate from `athera_insight` | athera-onboarding DECISIONS 2026-12-16 |
