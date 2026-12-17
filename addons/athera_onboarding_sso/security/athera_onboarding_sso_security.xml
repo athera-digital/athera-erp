@@ -4,4 +4,9 @@
         <field name="name">Athera Onboarding Consultant</field>
         <field name="comment">Can open Athera Onboarding as a consultant (create onboardings, approve uploads).</field>
     </record>
+    <record id="group_onboarding_pm" model="res.groups">
+        <field name="name">Athera Onboarding PM</field>
+        <field name="comment">Approves or rejects onboarding recommendations in Athera Onboarding (also a consultant).</field>
+        <field name="implied_ids" eval="[(4, ref('group_onboarding_consultant'))]"/>
+    </record>
 </odoo>

@@ -11,6 +11,8 @@
 - 2026-12-07 `athera_subscription` 20.0.1.0.0 + image + deploy/erp; `make lint` ✅, `make test` ✅ (12 tests, 0 failed/error, incl. full lifecycle scenario)
 - VPS: `install.sh v0.1.0` (bootstrap image) → DB `athera_erp` initialised, 86 modules, IDR/ID/chart `id`; https://erp.athera-digital.com 200
 
+- 2026-12-17 `athera_onboarding_sso` 20.0.1.1.0 (PM group + `pm` claim): `make lint` ok; tests on local image `athera-erp:v0.4.0` with the addons mounted (base `20.0-0.3.0` not pullable without GHCR login here) → 0 failed, 0 error(s) of 25. After deploy: `-u athera_onboarding_sso` on `athera_erp`, then give PM users the group (Settings → Users).
+
 **Next:**
 1. Release with athera-onboarding step 2.10: tag, `-i athera_onboarding_sso` on `athera_erp`, set param `athera_onboarding.sso_key` (= app `ONBOARDING_SSO_KEY`), add consultants to the group.
 
