@@ -33,7 +33,8 @@ class AtheraOnboardingSso(http.Controller):
             url = ""
         if not (url and is_valid_key(key)):
             return request.make_response("Athera Onboarding is not configured for this database.", status=503)
-        token = build_token(key, user.id, user.name, time.time(), secrets.token_hex(16))
+        pm = user.has_group("athera_onboarding_sso.group_onboarding_pm")
+        token = build_token(key, user.id, user.name, time.time(), secrets.token_hex(16), pm=pm)
         html = PAGE.format(action=escape(f"{url}/sso"), token=escape(token))
         return request.make_response(
             html,
