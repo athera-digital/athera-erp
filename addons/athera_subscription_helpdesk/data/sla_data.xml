@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Editable data, kept on upgrade. -->
+    <data noupdate="1">
+        <record id="calendar_support_umkm" model="resource.calendar">
+            <field name="name">Jam Dukungan UMKM (Sen–Jum 09–17 WIB)</field>
+            <field name="calendar_type">fixed</field>
+            <field name="attendance_ids" eval="[(5, 0, 0),
+                (0, 0, {'dayofweek': '0', 'hour_from': 9, 'hour_to': 17}),
+                (0, 0, {'dayofweek': '1', 'hour_from': 9, 'hour_to': 17}),
+                (0, 0, {'dayofweek': '2', 'hour_from': 9, 'hour_to': 17}),
+                (0, 0, {'dayofweek': '3', 'hour_from': 9, 'hour_to': 17}),
+                (0, 0, {'dayofweek': '4', 'hour_from': 9, 'hour_to': 17}),
+            ]"/>
+        </record>
+        <record id="calendar_support_mid" model="resource.calendar">
+            <field name="name">Jam Dukungan Menengah (Sen–Sab 08–18 WIB)</field>
+            <field name="calendar_type">fixed</field>
+            <field name="attendance_ids" eval="[(5, 0, 0),
+                (0, 0, {'dayofweek': '0', 'hour_from': 8, 'hour_to': 18}),
+                (0, 0, {'dayofweek': '1', 'hour_from': 8, 'hour_to': 18}),
+                (0, 0, {'dayofweek': '2', 'hour_from': 8, 'hour_to': 18}),
+                (0, 0, {'dayofweek': '3', 'hour_from': 8, 'hour_to': 18}),
+                (0, 0, {'dayofweek': '4', 'hour_from': 8, 'hour_to': 18}),
+                (0, 0, {'dayofweek': '5', 'hour_from': 8, 'hour_to': 18}),
+            ]"/>
+        </record>
+        <record id="calendar_support_corporate" model="resource.calendar">
+            <field name="name">Jam Dukungan Korporat (24 jam)</field>
+            <field name="calendar_type">fixed</field>
+            <field name="attendance_ids" eval="[(5, 0, 0),
+                (0, 0, {'dayofweek': '0', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '1', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '2', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '3', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '4', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '5', 'hour_from': 0, 'hour_to': 24}),
+                (0, 0, {'dayofweek': '6', 'hour_from': 0, 'hour_to': 24}),
+            ]"/>
+        </record>
+        <record id="sla_umkm_first_response" model="athera.helpdesk.sla">
+            <field name="name">UMKM: respons pertama</field>
+            <field name="sequence">10</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_umkm')])]"/>
+            <field name="target">first_response</field>
+            <field name="time">4</field>
+            <field name="calendar_id" ref="calendar_support_umkm"/>
+        </record>
+        <record id="sla_umkm_critical_fix" model="athera.helpdesk.sla">
+            <field name="name">UMKM: perbaikan kritis (2 hari kerja)</field>
+            <field name="description">Kritis = sistem tidak bisa diakses atau penjualan berhenti (prioritas Urgent).</field>
+            <field name="sequence">11</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="priority">3</field>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_umkm')])]"/>
+            <field name="target">stage</field>
+            <field name="stage_id" ref="athera_helpdesk.stage_solved"/>
+            <field name="exclude_stage_ids" eval="[(6, 0, [ref('athera_helpdesk.stage_waiting')])]"/>
+            <field name="time">16</field>
+            <field name="calendar_id" ref="calendar_support_umkm"/>
+        </record>
+        <record id="sla_mid_first_response" model="athera.helpdesk.sla">
+            <field name="name">Menengah: respons pertama</field>
+            <field name="sequence">20</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_mid')])]"/>
+            <field name="target">first_response</field>
+            <field name="time">2</field>
+            <field name="calendar_id" ref="calendar_support_mid"/>
+        </record>
+        <record id="sla_mid_critical_fix" model="athera.helpdesk.sla">
+            <field name="name">Menengah: perbaikan kritis (1 hari kerja)</field>
+            <field name="description">Kritis = sistem tidak bisa diakses atau penjualan berhenti (prioritas Urgent).</field>
+            <field name="sequence">21</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="priority">3</field>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_mid')])]"/>
+            <field name="target">stage</field>
+            <field name="stage_id" ref="athera_helpdesk.stage_solved"/>
+            <field name="exclude_stage_ids" eval="[(6, 0, [ref('athera_helpdesk.stage_waiting')])]"/>
+            <field name="time">10</field>
+            <field name="calendar_id" ref="calendar_support_mid"/>
+        </record>
+        <record id="sla_corporate_first_response" model="athera.helpdesk.sla">
+            <field name="name">Korporat: respons pertama</field>
+            <field name="sequence">30</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_corporate')])]"/>
+            <field name="target">first_response</field>
+            <field name="time">0.5</field>
+            <field name="calendar_id" ref="calendar_support_corporate"/>
+        </record>
+        <record id="sla_corporate_critical_fix" model="athera.helpdesk.sla">
+            <field name="name">Korporat: perbaikan kritis (4 jam)</field>
+            <field name="description">Kritis = sistem tidak bisa diakses atau penjualan berhenti (prioritas Urgent).</field>
+            <field name="sequence">31</field>
+            <field name="team_id" ref="athera_helpdesk.team_support"/>
+            <field name="priority">3</field>
+            <field name="partner_category_ids" eval="[(6, 0, [ref('athera_subscription.partner_category_segment_corporate')])]"/>
+            <field name="target">stage</field>
+            <field name="stage_id" ref="athera_helpdesk.stage_solved"/>
+            <field name="exclude_stage_ids" eval="[(6, 0, [ref('athera_helpdesk.stage_waiting')])]"/>
+            <field name="time">4</field>
+            <field name="calendar_id" ref="calendar_support_corporate"/>
+        </record>
+    </data>
+</odoo>
