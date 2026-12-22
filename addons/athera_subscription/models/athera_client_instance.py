@@ -1,4 +1,6 @@
-from odoo import fields, models
+from odoo import api, fields, models
+
+SEGMENTS = [("umkm", "UMKM"), ("mid", "Menengah"), ("corporate", "Korporat")]
 
 
 class AtheraClientInstance(models.Model):
@@ -14,6 +16,13 @@ class AtheraClientInstance(models.Model):
     slug = fields.Char(required=True, tracking=True, help="Lowercase client key, e.g. 'acme' (DB acme_prod).")
     partner_id = fields.Many2one("res.partner", string="Client", tracking=True)
     mode = fields.Selection([("shared", "Shared"), ("dedicated", "Dedicated")], required=True, default="shared")
+    segment = fields.Selection(
+        SEGMENTS,
+        required=True,
+        default="umkm",
+        tracking=True,
+        help="Sets the client's segment tag (support SLA) and the Korporat price list on new contracts.",
+    )
     db_names = fields.Char(string="Databases", help="Comma-separated, e.g. 'acme_prod, acme_stg'.")
     domains = fields.Text(help="One hostname per line.")
     modules = fields.Text(help="Installed shared/custom modules.")
@@ -31,3 +40,25 @@ class AtheraClientInstance(models.Model):
     account_key_hash = fields.Char(copy=False, index="btree_not_null", groups="base.group_system")
 
     _slug_unique = models.Constraint("UNIQUE(slug)", "The instance slug must be unique.")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        instances = super().create(vals_list)
+        instances._sync_segment_tag()
+        return instances
+
+    def write(self, vals):
+        res = super().write(vals)
+        if {"segment", "partner_id"} & set(vals):
+            self._sync_segment_tag()
+        return res
+
+    def _sync_segment_tag(self):
+        """Give the client's company exactly one segment tag: the one of its instance's segment."""
+        tags = {code: self.env.ref(f"athera_subscription.partner_category_segment_{code}") for code, _ in SEGMENTS}
+        all_tags = self.env["res.partner.category"].browse([tag.id for tag in tags.values()])
+        for instance in self.filtered("partner_id"):
+            partner = instance.partner_id.commercial_partner_id
+            wanted = tags[instance.segment]
+            if partner.category_id & all_tags != wanted:
+                partner.category_id = partner.category_id - all_tags | wanted

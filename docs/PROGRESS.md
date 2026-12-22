@@ -13,8 +13,11 @@
 
 - 2026-12-17 `athera_onboarding_sso` 20.0.1.1.0 (PM group + `pm` claim): `make lint` ok; tests on local image `athera-erp:v0.4.0` with the addons mounted (base `20.0-0.3.0` not pullable without GHCR login here) → 0 failed, 0 error(s) of 25. After deploy: `-u athera_onboarding_sso` on `athera_erp`, then give PM users the group (Settings → Users).
 
+- 2026-12-22 erp-product Phase 6 step C.5 (branch `feat/corporate-segment-sla`): base image `athera-odoo:20.0-0.21.0` (has `athera_helpdesk`); `athera_subscription` 20.0.1.2.0: field *Segmen* (UMKM / Menengah / Korporat) on client instances → exactly one tag *Segmen …* on the client company (migration tags existing instances UMKM), contract *Price List* (Korporat for corporate instances), data pricelist *Korporat* (Lisensi Korporat ATH-CORP fixed 5,000,000, F B4) + product *Server khusus* ATH-SERVER (price 0, typed per contract, F B5); glue `athera_subscription_helpdesk` 20.0.1.0.0 (auto-install with `athera_helpdesk`): calendars Sen–Jum 09–17, Sen–Sab 08–18, 24 jam (company tz) + 6 SLA policies on team *Support* by segment tag (first response 4 h / 2 h / 30 min; Urgent reach *Solved* 16 h / 10 h / 4 h, waiting excluded). Checks: `make lint` ok; `make test` 0 failed, 0 error(s) of 34 (+9: corporate urgent ticket → deadlines +30 min / +4 h, also Sunday 23:00; UMKM / Menengah working hours; non-urgent only first response); upgrade from `v0.5.0` DB (`-u athera_subscription -i athera_helpdesk`) 0 ERROR, existing instance → `umkm` + tag, 6 SLA, pricelist Korporat.
+
 **Next:**
-1. Release with athera-onboarding step 2.10: tag, `-i athera_onboarding_sso` on `athera_erp`, set param `athera_onboarding.sso_key` (= app `ONBOARDING_SSO_KEY`), add consultants to the group.
+1. C.5 release: merge PR, tag `v0.6.0`, deploy (owner approval), then on `athera_erp`: `-u athera_subscription -i athera_helpdesk`; check `athera_erp` company tz = Asia/Jakarta; set segment on existing instances.
+2. Release with athera-onboarding step 2.10: tag, `-i athera_onboarding_sso` on `athera_erp`, set param `athera_onboarding.sso_key` (= app `ONBOARDING_SSO_KEY`), add consultants to the group.
 
 **Blockers / questions:**
 - none

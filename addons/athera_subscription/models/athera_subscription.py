@@ -45,6 +45,15 @@ class AtheraSubscription(models.Model):
     grace_start_date = fields.Date(readonly=True, copy=False)
     notes = fields.Html()
     instance_id = fields.Many2one("athera.client.instance", string="Client Instance", tracking=True)
+    pricelist_id = fields.Many2one(
+        "product.pricelist",
+        string="Price List",
+        compute="_compute_pricelist_id",
+        store=True,
+        readonly=False,
+        tracking=True,
+        help="Prices of new lines. Korporat is set for corporate instances; the quoted price can still be typed in.",
+    )
     invoice_ids = fields.One2many("account.move", "athera_subscription_id", string="Invoices")
     invoice_count = fields.Integer(compute="_compute_invoice_count")
     amount_total = fields.Monetary(compute="_compute_amount_total", string="Total per Invoice Run")
@@ -54,6 +63,13 @@ class AtheraSubscription(models.Model):
         for sub in self:
             dates = sub.line_ids.filtered("next_invoice_date").mapped("next_invoice_date")
             sub.next_invoice_date = min(dates) if dates else False
+
+    @api.depends("instance_id.segment")
+    def _compute_pricelist_id(self):
+        corporate = self.env.ref("athera_subscription.pricelist_corporate", raise_if_not_found=False)
+        for sub in self:
+            # Other segments keep what was chosen by hand.
+            sub.pricelist_id = corporate if sub.instance_id.segment == "corporate" else sub.pricelist_id
 
     def _compute_invoice_count(self):
         for sub in self:
@@ -192,7 +208,12 @@ class AtheraSubscriptionLine(models.Model):
     def _compute_from_product(self):
         for line in self:
             tmpl = line.product_id.product_tmpl_id
-            line.price_unit = line.product_id.lst_price
+            pricelist = line.subscription_id.pricelist_id
+            line.price_unit = (
+                pricelist._get_product_price(line.product_id, line.quantity or 1.0)
+                if pricelist
+                else line.product_id.lst_price
+            )
             line.period = "once" if tmpl.athera_license_type == "perpetual" else tmpl.athera_period or "monthly"
 
     @api.depends("quantity", "price_unit")

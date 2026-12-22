@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Corporate segment (infra DECISIONS F B3–B5): editable data, kept on upgrade. -->
+    <data noupdate="1">
+        <record id="partner_category_segment_umkm" model="res.partner.category">
+            <field name="name">Segmen UMKM</field>
+        </record>
+        <record id="partner_category_segment_mid" model="res.partner.category">
+            <field name="name">Segmen Menengah</field>
+        </record>
+        <record id="partner_category_segment_corporate" model="res.partner.category">
+            <field name="name">Segmen Korporat</field>
+        </record>
+
+        <!-- F B4: corporate subscription from Rp5,000,000 / month; the quoted amount is typed on the contract line. -->
+        <record id="product_corporate_license" model="product.product">
+            <field name="name">Lisensi Korporat</field>
+            <field name="default_code">ATH-CORP</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="athera_license_type">subscription</field>
+            <field name="athera_period">monthly</field>
+            <field name="description_sale">Harga dasar Korporat; angka final mengikuti penawaran.</field>
+        </record>
+        <!-- F B5: the corporate client pays its full server; price = server cost, typed per contract. -->
+        <record id="product_dedicated_server" model="product.product">
+            <field name="name">Server khusus</field>
+            <field name="default_code">ATH-SERVER</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="athera_license_type">subscription</field>
+            <field name="athera_period">monthly</field>
+            <field name="description_sale">Biaya server khusus klien (sesuai tagihan penyedia).</field>
+        </record>
+
+        <record id="pricelist_corporate" model="product.pricelist">
+            <field name="name">Korporat</field>
+            <field name="currency_id" ref="base.IDR"/>
+        </record>
+        <record id="pricelist_corporate_item_license" model="product.pricelist.item">
+            <field name="pricelist_id" ref="pricelist_corporate"/>
+            <field name="applied_on">0_product_variant</field>
+            <field name="product_id" ref="product_corporate_license"/>
+            <field name="compute_price">fixed</field>
+            <field name="fixed_price">5000000</field>
+        </record>
+    </data>
+</odoo>

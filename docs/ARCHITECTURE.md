@@ -5,7 +5,7 @@
 browser → Cloudflare → Traefik (file provider: erp.yml, Host erp.athera-digital.com)
         → athera-erp (Odoo 20, workers 2, cron 1) → platform PostgreSQL (DB athera_erp, role athera_erp)
 ```
-Image `athera-erp` = `athera-odoo` base (official `odoo:20.0` + shared addons) + `addons/` (`athera_subscription`).
+Image `athera-erp` = `athera-odoo` base (official `odoo:20.0` + shared addons) + `addons/` (`athera_subscription`; glue `athera_subscription_helpdesk` auto-installs with `athera_helpdesk`: segment SLA).
 Dedicated instance: `db_name`/`dbfilter` pinned to `athera_erp`.
 
 ## Services
