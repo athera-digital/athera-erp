@@ -37,6 +37,7 @@ class TestLeadIntake(HttpCase):
         self.assertIn("Minat: ERP", lead.description)
         self.assertIn("Halo", lead.description)
         self.assertFalse(lead.user_id, "website leads start unassigned, not on the public user")
+        self.assertTrue(lead.athera_intake)
         self.assertEqual(lead.partner_id.name, "Budi")
         self.assertEqual(lead.partner_id.email, "budi@contoh.id")
 
